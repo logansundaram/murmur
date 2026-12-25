@@ -1,23 +1,31 @@
 import sounddevice as sd
+import soundfile as sf
 import queue
 from datetime import datetime
 
-
+# saves audio into a .wav format, using sd.write
 FS = 16000
 DURATION = 5
 
-# need to use callback and a queue, not sd.rec. research whyi 
+audio_queue = queue.Queue()
 
-def callback(indata, outdata, frames, time, status):
+# need to use callback and a queue, not sd.rec. research why
+
+def callback(indata, frames, time, status):
     if status:
         print(status)
-    outdata[:] = indata
+    audio_queue.put(indata.copy())
 
 
 def main():
-    # myrecording = sd.rec(int(DURATION * FS), samplerate=FS, channels=1)
-    with sd.InputStream(channels=1, samplerate=FS, callback=callback):
-        sd.sleep(int(DURATION * 1000))
+    now = datetime.now()
+    filename = "audio_files/" + "".join(str(now).split(" ")) + ".wav"
+    with sf.SoundFile(filename, mode="w", samplerate=FS, channels=1, subtype="PCM_16") as file:
+        with sd.InputStream(channels=1, samplerate=FS, callback=callback):
+            #why is this function needed
+            sd.sleep(int(DURATION * 1000))
+        while not audio_queue.empty():
+            file.write(audio_queue.get())
 
 
 if __name__ == "__main__":
