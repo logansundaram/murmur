@@ -16,4 +16,4 @@ def answer(question):
 
 
 if __name__ == "__main__":
-    answer("what is the capital of france")
+    answer("how to return things from main in python, like a string to be used in a benchmaking function")
