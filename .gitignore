@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+
+# personal recordings and transcripts: keep the folders, not the contents
+audio_files/*
+transcriptions/*
+!.gitkeep

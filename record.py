@@ -20,7 +20,7 @@ def callback(indata, frames, time, status):
 
 # need to fix the path
 # also need to loop to allow multiple recordings maybe? depends on the high level script
-def main():
+def record():
     now = datetime.now()
     filename = "audio_files/" + "".join(str(now).split(" ")) + ".wav"
     filename = filename.replace(":", "")
@@ -31,6 +31,7 @@ def main():
             input("enter to stop recording")
         while not audio_queue.empty():
             file.write(audio_queue.get())
+    return filename
 
 if __name__ == "__main__":
-    main()
+    record()

@@ -11,7 +11,7 @@ txt_folder = Path(__file__).parent / "transcriptions"
 
 #whisper tends to hallucinate on silence, need a workaround
 
-def main():
+def transcribe():
     # loop through all the wav files 
     for wav in wav_folder.glob("*.wav"):
         print(wav.name)
@@ -35,6 +35,16 @@ def main():
     # transcribe any wav files that haven't been converted yet
     pass
 
+def transcribe(wav_filename):
+    # fix this function to only transcribe the filename passed into it
+    subprocess.run([
+        Path.home() / "tools/whisper.cpp/build/bin/whisper-cli",
+        "-m", Path(os.environ["AUDIO_MODELS_DIR"]) / "ggml-large-v3-turbo.bin",
+        "-f", wav_filename,
+        "-otxt",
+        "-of", txt_folder / Path(wav_filename).stem,
+    ], check=True)
+    return wav_filename
 
 if __name__ == "__main__":
-    main()
+    transcribe()
