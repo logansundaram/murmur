@@ -7,7 +7,6 @@ from pathlib import Path
 # saves audio into a .wav format, using sd.write
 # should switch to a button activation, while button is held down, record.
 FS = 16000
-DURATION = 5
 
 audio_queue = queue.Queue()
 
@@ -20,9 +19,11 @@ def callback(indata, frames, time, status):
     audio_queue.put(indata.copy())
 
 # need to fix the path
+# also need to loop to allow multiple recordings maybe? depends on the high level script
 def main():
     now = datetime.now()
     filename = "audio_files/" + "".join(str(now).split(" ")) + ".wav"
+    filename = filename.replace(":", "")
     #siwtch to the input pattern
     input("enter to start recording")
     with sf.SoundFile(filename, mode="w", samplerate=FS, channels=1, subtype="PCM_16") as file:
