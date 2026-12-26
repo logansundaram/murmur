@@ -2,6 +2,7 @@ import sounddevice as sd
 import soundfile as sf
 import queue
 from datetime import datetime
+from pathlib import Path
 
 # saves audio into a .wav format, using sd.write
 FS = 16000
@@ -14,9 +15,10 @@ audio_queue = queue.Queue()
 def callback(indata, frames, time, status):
     if status:
         print(status)
+        #why indata.copy
     audio_queue.put(indata.copy())
 
-
+# need to fix the path
 def main():
     now = datetime.now()
     filename = "audio_files/" + "".join(str(now).split(" ")) + ".wav"
