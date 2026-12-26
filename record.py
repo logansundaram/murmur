@@ -5,30 +5,31 @@ from datetime import datetime
 from pathlib import Path
 
 # saves audio into a .wav format, using sd.write
+# should switch to a button activation, while button is held down, record.
 FS = 16000
 DURATION = 5
 
 audio_queue = queue.Queue()
 
 # need to use callback and a queue, not sd.rec. research why
-
 def callback(indata, frames, time, status):
     if status:
         print(status)
         #why indata.copy
+        # threadsafe queue
     audio_queue.put(indata.copy())
 
 # need to fix the path
 def main():
     now = datetime.now()
     filename = "audio_files/" + "".join(str(now).split(" ")) + ".wav"
+    #siwtch to the input pattern
+    input("enter to start recording")
     with sf.SoundFile(filename, mode="w", samplerate=FS, channels=1, subtype="PCM_16") as file:
         with sd.InputStream(channels=1, samplerate=FS, callback=callback):
-            #why is this function needed
-            sd.sleep(int(DURATION * 1000))
+            input("enter to stop recording")
         while not audio_queue.empty():
             file.write(audio_queue.get())
-
 
 if __name__ == "__main__":
     main()
