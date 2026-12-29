@@ -1,0 +1,24 @@
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/2026-12-26200150.635309.wav
+Latency:12.181888769999205
+Transcribed queastion:Hi, this is a test run of my local AI agent.
+
+LLM Response: CompletedProcess(args=['llama-cli', '-m', PosixPath('/home/logan/models/llm/Qwen3.5-4B-UD-Q4_K_XL.gguf'), '-p', 'Hi, this is a test run of my local AI agent.\n', '-st', '--reasoning', 'off'], returncode=0, stdout='', stderr='')
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/2026-12-26200316.410283.wav
+Latency:6.743486993997067
+Transcribed queastion:What is the capital of France?
+
+LLM Response: CompletedProcess(args=['llama-cli', '-m', PosixPath('/home/logan/models/llm/Qwen3.5-4B-UD-Q4_K_XL.gguf'), '-p', 'What is the capital of France?\n', '-st', '--reasoning', 'off'], returncode=0, stdout='', stderr='')
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/2026-12-26200403.674190.wav
+Latency:23.021358728998166
+Transcribed queastion:How does a CIC filter decimate a PDM signal?
+
+LLM Response: CompletedProcess(args=['llama-cli', '-m', PosixPath('/home/logan/models/llm/Qwen3.5-4B-UD-Q4_K_XL.gguf'), '-p', 'How does a CIC filter decimate a PDM signal?\n', '-st', '--reasoning', 'off'], returncode=0, stdout='', stderr='')
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/2026-12-26200511.581012.wav
+Latency:19.502449156003422
+Transcribed queastion:I was wondering what is the best way to measure latency of a Python script?
+
+LLM Response: CompletedProcess(args=['llama-cli', '-m', PosixPath('/home/logan/models/llm/Qwen3.5-4B-UD-Q4_K_XL.gguf'), '-p', 'I was wondering what is the best way to measure latency of a Python script?\n', '-st', '--reasoning', 'off'], returncode=0, stdout='', stderr='')
+

@@ -1,0 +1,220 @@
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/2026-12-26200150.635309.wav
+Latency:3.9106365549960174
+Transcribe time:1.1704631610045908
+Answer time:2.7399735919971135
+Transcribed queastion:Hi, this is a test run of my local AI agent.
+LLM Response: Hello! That's great to hear. How can I help you with your local AI agent test run?
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/2026-12-26200316.410283.wav
+Latency:4.0232467120004
+Transcribe time:0.9298040560024674
+Answer time:3.0932886590017006
+Transcribed queastion:What is the capital of France?
+LLM Response: The capital of France is **Paris**.
+
+Located in the north-central part of the country on the River Seine, Paris is the nation's primary city of administration, commerce, culture, and tourism. It is also the seat of the government and the home to many famous landmarks such as the Eiffel Tower, the Louvre Museum, and Notre-Dame Cathedral.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/2026-12-26200403.674190.wav
+Latency:18.42705924800248
+Transcribe time:0.9412135940001463
+Answer time:17.485692929003562
+Transcribed queastion:How does a CIC filter decimate a PDM signal?
+LLM Response: A **CIC (Cascaded Integrator-Comb) filter** is widely used in direct digital synthesis and audio processing to decimate Pulse Density Modulation (PDM) signals. It is favored because it is computationally efficient, has a linear phase response, and requires no multiplication operations (only additions and subtractions), making it ideal for high-speed digital logic or FPGA implementations.
+
+However, unlike standard FIR or IIR filters, a CIC filter **cannot** perform decimation directly while maintaining a flat passband response without pre-processing or using a specific "CIC with feedback" structure (often called a CIC-Combs filter). Here is the step-by-step logical deduction of how a standard CIC filter decimates a PDM signal and the critical requirements involved.
+
+### 1. The Structure of a Standard CIC Filter
+A standard CIC filter consists of two main stages connected in cascade:
+1.  **Integrator (Summation) Stage:** A bank of accumulators (adders) that sum the input samples.
+2.  **Comb (Difference) Stage:** A bank of delays and subtractors that act as a high-pass filter.
+
+The transfer function of a single integrator stage of order $M$ is:
+$$H_I(z) = \frac{1}{(1-z^{-1})^M}$$
+
+The transfer function of a single comb stage of order $M$ is:
+$$H_C(z) = (1-z^{-1})^M$$
+
+When combined, the total transfer function is:
+$$H_{total}(z) = \frac{(1-z^{-1})^M}{(1-z^{-1})^M} = 1$$
+*(Note: This represents the ideal case without the decimation factor. In reality, the comb stage effectively differentiates the signal, canceling the integration of the previous stage but creating a specific frequency response shape.)*
+
+### 2. The Decimation Mechanism
+Decimation involves two steps:
+1.  **Filtering:** Apply the CIC filter.
+2.  **Downsampling:** Discard $N-1$ out of every $N$ samples, where $N$ is the decimation factor (e.g., if the sampling rate is 1.4 MSPS and you want 350 kSPS, $N=4$).
+
+**How the CIC structure facilitates this:**
+The CIC filter acts as an **anti-imaging filter** (or rather, a pre-filter).
+*   **The Integrator Stage:** As it sums $M$ consecutive samples, it effectively creates a "running average" (if $M=1$) or a smoothed value. This suppresses high-frequency energy within the passband.
+*   **The Comb Stage:** It creates notches (zeros) at multiples of the Nyquist frequency of the *output* rate. Crucially, a standard CIC filter has a **zero gain at DC** (for the comb part) and gain at DC (for the integrator part). The product results in a response that is **zero at DC** and has zeros at specific frequencies determined by the decimation factor.
+
+### 3. The Critical Constraint: PDM and the "DC Zero" Issue
+This is the most important technical detail regarding PDM signals and CIC filters.
+
+*   **PDM Characteristics:** PDM signals have a DC component representing the average value (the digital equivalent of the amplitude). The DC gain of the signal is non-zero.
+*   **CIC Response:** A standard CIC filter (Integrator $\times$ Comb) inherently has a **zero at DC** ($z=1$).
+    *   The Integrator contributes a pole at DC (infinite gain).
+    *   The Comb contributes a zero at DC.
+    *   Depending on the implementation order, they often cancel out to zero gain at DC, or the response drops significantly.
+
+**Result:** If you apply a standard CIC filter directly to a PDM signal to decimate it, the filter will **attenuate the DC component (the signal amplitude)** by approximately $1/N$ (where $N$ is the decimation factor) or more, depending on the order. This leads to severe gain error and distortion of the signal's amplitude information.
+
+### 4. The Solution: CIC-Combs Filter
+To correctly decimate a PDM signal using a CIC structure, you cannot use the simple cascaded Integrator-Comb topology. Instead, you must use a **CIC-Combs** (or Cascaded Integrator-Comb with feedback) structure.
+
+In this architecture:
+1.  **Feedback Loop:** The output of the comb stage is fed back to the input of the integrator stage.
+2.  **Gain Compensation:** This feedback loop ensures that the DC gain is preserved (normalized to 1). The system becomes a **Type 1 or Type 2 CIC** depending on the feedback configuration, but functionally it ensures:
+    $$H_{DC} = 1$$
+3.  **Anti-Imaging/Interpolation:** While a standard CIC is a low-pass filter, the CIC-Combs structure acts as a low-pass filter with unity gain at DC, effectively removing the spectral images created by the decimation process (aliasing) while keeping the signal amplitude intact.
+
+### 5. Step-by-Step Decimation Process (Corrected for PDM)
+Here is the correct workflow to decimate a PDM signal using a CIC-based approach:
+
+1.  **Input Sampling:** The PDM signal (high frequency, e.g., 2.56 MSPS) is sampled.
+2.  **CIC-Combs Filtering:** The signal passes through a CIC-Combs filter of order $M$.
+    *   The filter attenuates frequencies above the desired output Nyquist frequency.
+    *   The DC gain is maintained at unity (preventing amplitude loss).
+    *   Aliasing is suppressed.
+3.  **Decimation Factor Application:** The filter output is downsampled by the factor $N$ (e.g., dividing the clock frequency by 4).
+4.  **Output:** The resulting signal is a lower-rate, non-overlapping, low-bit-depth (often 1-bit or 2-bit) PDM signal with the correct amplitude and no aliasing artifacts.
+
+### Conclusion
+
+A CIC filter decimates a PDM signal by acting as a **pre-filter to remove spectral images** (aliasing) caused by downsampling. However, a **standard** CIC filter (Integrator-Comb cascade) is unsuitable for direct decimation of PDM signals because it introduces a **zero at DC**, causing significant amplitude loss.
+
+To decimate PDM signals correctly, one must implement a **CIC-Combs** (CIC with feedback) structure. This variant maintains **unity DC gain** (preserving the signal amplitude) while utilizing the CIC's efficient addition-only arithmetic to filter out high-frequency components before downsampling.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/2026-12-26200511.581012.wav
+Latency:17.21996116599621
+Transcribe time:0.9740622579993214
+Answer time:16.245745672997145
+Transcribed queastion:I was wondering what is the best way to measure latency of a Python script?
+LLM Response: The "best" way to measure latency in Python depends heavily on the specific use case (e.g., measuring a one-time script execution vs. the latency of an API endpoint vs. the performance of a function call).
+
+Here is a breakdown of the most effective methods ranging from simple to advanced.
+
+### 1. The Standard Approach: `time.perf_counter()`
+For most general purposes, **`time.perf_counter()`** is the recommended standard. It provides the highest resolution clock available on the platform and is designed specifically for measuring time intervals with the highest precision.
+
+*   **Why it's better than `time.time()`**: `time.time()` measures the real wall-clock time (including time spent sleeping, waiting for I/O, etc.), which is useful for "elapsed time" but bad for measuring the actual execution speed of code. `time.perf_counter()` ignores system sleep times and system load, giving a true measure of processor time.
+*   **Use case**: Benchmarking script execution, function performance, or API response times.
+
+```python
+import time
+
+def my_function():
+    # Do some work (e.g., calculate sum of 1 to 1000000)
+    result = sum(range(1000000))
+    return result
+
+# Measure the time to run the function once
+start = time.perf_counter()
+my_function()
+end = time.perf_counter()
+
+latency = end - start
+print(f"Single execution latency: {latency:.6f} seconds")
+```
+
+### 2. For Repeated Measurements: `timeit` Module
+If you need to measure latency accurately, **a single run is rarely enough**. CPU caching, JIT compilers (like PyPy or CPython's optimizations), and system noise can skew results. The `timeit` module runs your code multiple times and calculates the average, standard deviation, and minimum/maximum times.
+
+*   **Why use it**: It filters out outliers and provides statistically significant data.
+*   **Use case**: Comparing two different algorithms or finding the "true" baseline latency of a function.
+
+```python
+import timeit
+
+# Measure a simple expression
+simple_calc = "1000000" * 100
+
+time_taken = timeit.timeit(simple_calc, number=1000)
+print(f"Average latency over 1000 runs: {time_taken/1000:.6f} seconds")
+```
+
+### 3. For API/HTTP Latency: `time.perf_counter()` + Async
+If you are measuring the latency of an API call (e.g., calling an external service), you need to measure the **round-trip time (RTT)**.
+
+*   **Synchronous requests**: Use `requests` or `httpx`.
+*   **Async requests**: Use `httpx` or `aiohttp` with `asyncio`.
+
+**Example using `httpx` (Synchronous):**
+```python
+import httpx
+import time
+
+start = time.perf_counter()
+response = httpx.get("https://www.google.com", timeout=5.0)
+end = time.perf_counter()
+
+print(f"API Latency: {end - start:.6f} seconds")
+```
+
+**Example using `aiohttp` (Async):**
+```python
+import asyncio
+import aiohttp
+import time
+
+async def fetch_latency():
+    start = time.perf_counter()
+    async with aiohttp.ClientSession() as session:
+        async with session.get("https://www.google.com") as resp:
+            await resp.text()
+    end = time.perf_counter()
+    return end - start
+
+# Run 10 times and average
+async def main():
+    latencies = await asyncio.gather(*[fetch_latency() for _ in range(10)])
+    print(f"Average API Latency: {(sum(latencies)/len(latencies)):.6f} seconds")
+
+asyncio.run(main())
+```
+
+### 4. For System-Level Monitoring: `psutil` or `tracemalloc`
+If you are looking for deeper insights into *why* latency is high (e.g., waiting on a database lock, memory allocation overhead, or GIL contention):
+
+*   **`psutil`**: Can monitor CPU usage, memory usage, and disk I/O over time to correlate spikes with latency spikes.
+*   **`tracemalloc`**: Tracks memory allocation events, helping identify if high latency is caused by memory fragmentation or large allocations.
+
+```python
+import time
+import psutil
+
+process = psutil.Process()
+# Monitor CPU usage every 100ms
+for i in range(10):
+    time.sleep(0.1)
+    cpu_percent = process.cpu_percent()
+    print(f"Time: {i*0.1}s, CPU: {cpu_percent}%")
+```
+
+### Summary Recommendation
+
+| Scenario | Recommended Tool | Key Metric |
+| :--- | :--- | :--- |
+| **General Script Execution** | `time.perf_counter()` | Elapsed time per run |
+| **Algorithm Comparison** | `timeit` module | Average ± Std Dev |
+| **API/Network Latency** | `time.perf_counter()` + HTTP lib | Round-Trip Time (RTT) |
+| **High-Frequency Trading** | `time.perf_counter()` + High-res logging | Microseconds precision |
+| **Debugging High Latency** | `psutil` + `tracemalloc` | CPU/Mem/I/O bottlenecks |
+
+**Pro Tip**: Regardless of the tool, **always run the test multiple times**. A single measurement often includes startup costs (imports, warm-up of caches) that do not represent the actual steady-state latency of your logic.
+
+```python
+# Best practice wrapper for repeated measurement
+def measure_latency(func, n=50):
+    start = time.perf_counter()
+    results = [func() for _ in range(n)]
+    end = time.perf_counter()
+    
+    avg_time = (end - start) / n
+    return avg_time, min(results), max(results)
+
+# Usage
+avg, min_val, max_val = measure_latency(my_function)
+print(f"Avg: {avg:.6f}s, Min: {min_val:.6f}s, Max: {max_val:.6f}s")
+```
+

@@ -3,39 +3,46 @@ from time import perf_counter
 from transcribe import transcribe
 from record import record
 from answer import answer
+from datetime import datetime
 
 txt_folder = Path(__file__).parent / "transcriptions"
 
 
-def controlled_run():
+def controlled_run(wav_filename):
     #need to record one .wav, and then normalize from there
-    wav_filename = record()
+    start = perf_counter()
     txt_filename = transcribe(wav_filename)
+    transcribe_time = perf_counter() - start
     
     with open(txt_folder / (Path(txt_filename).stem + ".txt"), "r", encoding="utf-8") as file:
         llm_question = file.read()
-        print(llm_question)
-    answer(llm_question)
-
-
-benchmark_file = Path(__file__).parent / "benchmarks" / "benchmarks.txt"
+    start = perf_counter()
+    llm_response = answer(llm_question)
+    answer_time = perf_counter() - start
+    return [llm_question, llm_response, transcribe_time, answer_time]
 
 # benchmarking script to measure the end to end latency
 # creates the script but does not successfully write to it proerply
 def benchmark():
-        start = perf_counter()
-        controlled_run()
-        end = perf_counter()
-        with open(benchmark_file, "w", encoding="utf-8") as file:
-            file.write(f"Latency:{end-start}")
-        #need to have a folder pointing to the wav file
-        #need to print the transcription, should just pass it from main
-        #need to print the llm repsponse, also return it from main
-        #maybe usage metrics?
-        #tokens/second?
-        #gpu/mem usage?
-
-
+        # change the name of the file so it's the
+        now = datetime.now()
+        benchmark_file = Path(__file__).parent / "benchmarks" / "benchmark_results" / ("".join(str(now).split(" ")).replace(":", "") + "_benchmark.txt")
+        wav_files = sorted((Path(__file__).parent / "benchmarks" / "control_audio_files").glob("*.wav"))
+        for wav in wav_files:
+            start = perf_counter()
+            [llm_question, llm_response, transcribe_time, answer_time] = controlled_run(wav)
+            end = perf_counter()
+            with open(benchmark_file, "a", encoding="utf-8") as file:
+                file.write(f"WAV file: {wav}\n")
+                file.write(f"Latency:{end-start}\n")
+                file.write(f"Transcribe time:{transcribe_time}\n")
+                file.write(f"Answer time:{answer_time}\n")
+                file.write(f"Transcribed queastion:{llm_question}")
+                file.write(f"LLM Response: {llm_response}\n")
+                file.write("\n")
+                #tokens/second?
+                #gpu/mem usage?
+                #prefill/decode/transcibe time needs to be distinguished
 
 if __name__ == "__main__":
     benchmark()
