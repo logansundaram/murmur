@@ -1,0 +1,23 @@
+filename,accent,transcript,reference_answer
+usa_02.wav,usa,Who invented Hangul?,Sejong the Great
+usa_09.wav,usa,What is the largest parrot in New Zealand?,Kakapo
+gbr_11.wav,gbr,What percentage of the Earth's atmosphere is oxygen?,20.95%
+gbr_15.wav,gbr,How many permanent members of the United Nations Security Council are there?,five
+aus_16.wav,aus,When was special relativity developed?,1905
+aus_21.wav,aus,Who was the first ruler of the Tang dynasty?,Emperor Gaozu of Tang
+irl_22.wav,irl,When was the first web page released?,1991
+irl_25.wav,irl,What is within a nucleus of a cell?,genetic material
+nzl_28.wav,nzl,When was the first Spanish Grand Prix?,1913
+nzl_31.wav,nzl,What language do Chechens speak?,Chechen
+ind_n_32.wav,ind_n,When were the Gallic Wars?,from 58 BC to 50 BC
+ind_n_34.wav,ind_n,When did Michelangelo create the David?,1501 to 1504
+ind_s_35.wav,ind_s,When was the Nazi party founded?,24 February 1920
+ind_s_37.wav,ind_s,When was the Prohibition Era in the US?,1920 to 1933
+kenya_38.wav,kenya,Who invented air conditioning?,Willis Carrier
+kenya_39.wav,kenya,What does GDP stand for?,Gross domestic product
+nga_00.wav,nga,When was quantum field theory developed?,1920s
+nga_01.wav,nga,Who was the first Nobel prize winner for Literature?,Sully Prudhomme
+phl_10.wav,phl,When was the first Assassin's Creed released?,2007
+phl_12.wav,phl,When was the X-Men cartoon television series first aired?,"October 31, 1992"
+zaf_18.wav,zaf,What was the first film directed by Andrei Tarkovsky?,Ivan's Childhood
+zaf_19.wav,zaf,Who was the last Han Dynasty Emperor?,Emperor Xian of Han

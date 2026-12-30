@@ -14,7 +14,9 @@ def answer(question):
         "--reasoning",
         "off",
         "--no-show-timings",
-        "--simple-io"
+        "--simple-io",
+        "--temp", "0",
+        "-n", "256"
     ], capture_output=True, text=True, check=True)
     # llama-cli shortens questions over 500 characters when it prints them back
     echo = question if len(question) <= 500 else question[:500] + " ... (truncated)"

@@ -5,4 +5,3 @@ __pycache__/
 audio_files/*
 transcriptions/*
 !.gitkeep
-benchmarks/control_audio_files/*

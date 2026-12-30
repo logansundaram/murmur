@@ -1,0 +1,272 @@
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/aus_16.wav
+Latency:15.468756593996659
+Transcribe time:7.168925162011874
+Answer time:8.299483861992485
+Transcribed queastion:When was special relativity developed?
+LLM Response: Special relativity was developed by Albert Einstein in **1905**.
+
+Specifically, Einstein published his groundbreaking paper titled *"On the Electrodynamics of Moving Bodies"* (German: *Zur Elektrodynamik bewegter Körper*) on **September 26, 1905**. This paper, which appeared in the journal *Annalen der Physik*, introduced the two fundamental postulates of the theory:
+1.  The laws of physics are the same for all non-accelerating observers.
+2.  The speed of light in a vacuum is the same for all observers, regardless of the motion of the light source or observer.
+
+This work, part of Einstein's "Annus Mirabilis" (Miracle Year) while he was a patent clerk in Bern, Switzerland, fundamentally changed our understanding of space, time, and energy, leading to the famous equation $E=mc^2$.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/aus_21.wav
+Latency:7.0521081360057
+Transcribe time:1.5739048490067944
+Answer time:5.4779160900070565
+Transcribed queastion:Who was the first ruler of the Tang Dynasty?
+LLM Response: The first ruler of the Tang Dynasty was **Li Yuan** (also known by his temple name **Gaozu of Tang**).
+
+He ascended to the throne in **618 AD**, establishing the Tang Dynasty after overthrowing the Sui Dynasty. Born into a prominent aristocratic family in the Liang Province (modern-day Shaanxi), Li Yuan had previously served as a high-ranking official under the Sui. Following the collapse of the Sui central government due to internal rebellion and external pressure, he declared himself emperor in Chang'an, marking the beginning of the Tang era, which would go on to become one of the most prosperous and influential periods in Chinese history.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/gbr_11.wav
+Latency:6.305254874008824
+Transcribe time:1.4615997450018767
+Answer time:4.843463201003033
+Transcribed queastion:What percentage of the Earth's atmosphere is oxygen?
+LLM Response: Under normal conditions at sea level, oxygen makes up approximately **20.95%** of the Earth's atmosphere by volume.
+
+This value is often rounded to **21%** for general scientific and educational purposes. The remaining composition consists mainly of nitrogen (about 78%), with trace amounts of argon, carbon dioxide, and other gases. It is worth noting that this percentage can vary slightly depending on altitude, location, and local conditions (such as photosynthesis in forests or respiration in urban areas), but 21% is the standard accepted figure.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/gbr_15.wav
+Latency:6.819702327004052
+Transcribe time:1.5925058440043358
+Answer time:5.226974830002291
+Transcribed queastion:How many permanent members of the United Nations Security Council are there?
+LLM Response: There are **5** permanent members of the United Nations Security Council.
+
+These members, often referred to as the "P5," are:
+1.  **China**
+2.  **France**
+3.  **Russia**
+4.  **United Kingdom**
+5.  **United States**
+
+These five nations hold veto power over Security Council resolutions, meaning any substantive resolution requires the approval of all five permanent members to be adopted. They were established at the founding of the UN in 1945 to represent the major Allied powers of World War II.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/ind_n_32.wav
+Latency:8.023325918999035
+Transcribe time:1.417889478005236
+Answer time:6.605211400004919
+Transcribed queastion:Where were the Gaelic wars?
+LLM Response: The **Gaelic Wars** (Irish: *Céim na nGael*) were a series of conflicts fought primarily in **Ireland** between 1534 and 1603. These wars were part of the broader Tudor conquest of Ireland, specifically the phase known as the **Flight of the Earls** and the subsequent **Plantation of Ireland**.
+
+The conflicts took place across various regions of Ireland where Gaelic lords (such as the O'Neills, O'Briens, and O'Donnells) resisted English rule and the imposition of English law and religion. Key areas included:
+
+*   **Ulster**: This was the epicenter of the resistance, particularly in counties like Tyrone, Fermanagh, and Donegal, where powerful clans like the O'Neill and O'Donnell families held significant power.
+*   **Connacht**: The O'Brien and O'Doherty families in counties Galway, Clare, and Mayo were major participants.
+*   **Munster**: The O'Morrows and other clans in counties Cork, Kerry, and Tipperary were also involved in the resistance.
+*   **Leinster**: While less intense than in the north, Gael
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/ind_n_34.wav
+Latency:7.4370794799906434
+Transcribe time:1.6064549559960142
+Answer time:5.830247680001776
+Transcribed queastion:When did Michelangelo create the David?
+LLM Response: Michelangelo created the sculpture **David** between **1501 and 1504**.
+
+The work began in early 1501 when Michelangelo was commissioned by the Florentine Republic to carve a statue from a massive block of Carrara marble that had been sitting unfinished in the workshop of the sculptor Andrea Verrocchio for over 20 years. Michelangelo famously declared that he would "make a David" rather than simply finish the existing work, choosing to create a new figure representing the biblical hero.
+
+He worked on the sculpture intermittently over the next few years, taking breaks to work on other projects, such as the *Pietà* and the *Doni Tondo*. The statue was finally unveiled to the public in **1504** in the Piazza della Signoria in Florence, where it stood for nearly 400 years before being moved to the Galleria dell'Accademia in 1873.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/ind_s_35.wav
+Latency:7.542045228998177
+Transcribe time:1.727989264007192
+Answer time:5.813728624998475
+Transcribed queastion:When was the Nazi party founded?
+LLM Response: The Nazi Party, officially known as the **National Socialist German Workers' Party (NSDAP)**, was founded on **January 5, 1919**.
+
+It was established in Munich, Germany, by **Anton Drexler**, who served as the party's founder and first chairman. Drexler, a former socialist and later a Nazi, drafted the party's original platform, which included the slogan "Socialism, Nationalism, and Internationalism."
+
+Shortly after Drexler's initial founding, **Adolf Hitler** joined the organization in 1920. He subsequently took over leadership, rewriting the party's platform to emphasize racial purity and anti-Semitism, and transforming it into the dominant political force that would eventually seize power in Germany in 1933.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/ind_s_37.wav
+Latency:7.477065047001815
+Transcribe time:1.4862730789900525
+Answer time:5.990491226999438
+Transcribed queastion:When was the Prohibition Era in the US?
+LLM Response: The Prohibition Era in the United States officially lasted from **January 17, 1920, to December 5, 1933**.
+
+This period was defined by the **18th Amendment** to the U.S. Constitution, which banned the manufacture, sale, and transportation of alcoholic beverages. The amendment was ratified on January 17, 1920, and the **Volstead Act** was passed shortly after to provide the legal framework for enforcing the ban.
+
+Prohibition ended with the ratification of the **21st Amendment**, which repealed the 18th Amendment. This occurred on December 5, 1933, following the passage of the **Repeal Act** by Congress earlier that year. The repeal was largely driven by the economic hardships of the Great Depression and the widespread social problems associated with organized crime that had flourished during the prohibition years.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/irl_22.wav
+Latency:7.444222039994202
+Transcribe time:1.436922813009005
+Answer time:6.0070697979972465
+Transcribed queastion:When was the first web page released?
+LLM Response: The first web page was released on **August 6, 1991**.
+
+This historic page was created by **Tim Berners-Lee**, the inventor of the World Wide Web, while he was working at CERN in Switzerland. The page was hosted on the server `info.cern.ch` and was intended to serve as a personal introduction to the web project.
+
+The content of the page was written in **HTML** (specifically HTML 1.0) and included:
+*   A brief biography of Tim Berners-Lee.
+*   A list of links to other web pages.
+*   A description of the web project itself.
+
+It is worth noting that while this was the first *publicly accessible* web page, the underlying technology (the World Wide Web) was actually invented in 1989. The page itself was part of the initial rollout of the web infrastructure, which began in late 1990 and early 1991.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/irl_25.wav
+Latency:8.81177461099287
+Transcribe time:1.6622310929960804
+Answer time:7.149301516008563
+Transcribed queastion:What is within a nucleus of a cell?
+LLM Response: The **nucleus** is often referred to as the "control center" of the cell because it houses the cell's genetic material and regulates gene expression. Inside the nucleus, several key structures and components are found:
+
+1.  **Chromatin (DNA and Proteins)**: The most prominent component is chromatin, which consists of long strands of **DNA** wrapped around proteins called **histones**. When the cell is not dividing, the DNA exists in this loose, thread-like form to allow for transcription (reading the genetic code). During cell division, this chromatin condenses into visible chromosomes.
+2.  **The Nucleolus**: This is a dense, spherical structure located within the nucleus. It is the site of **ribosome synthesis**. The nucleolus produces ribosomal RNA (rRNA) and assembles ribosomal subunits, which are then exported to the cytoplasm to become functional ribosomes for protein synthesis.
+3.  **Nuclear Envelope (Nuclear Membrane)**: While technically the boundary *of* the nucleus, it is a crucial internal component. It is a double membrane that separates the nucleus from the cytoplasm. It contains **nuclear pores**, which act as gateways allowing
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/kenya_38.wav
+Latency:8.241066779999528
+Transcribe time:1.523803983000107
+Answer time:6.716977284988388
+Transcribed queastion:We invented air conditioning.
+LLM Response: That's a fascinating perspective! While air conditioning as we know it today was developed through the combined efforts of many inventors and engineers over time, the idea of cooling air for comfort or industrial purposes has deep roots. Here's a brief overview:
+
+- **Early Concepts**: The first practical air conditioning system was invented by **William C. McComb Jr.** in 1902 to control humidity in printing presses, not initially for human comfort.
+- **Human Comfort**: **Willis Carrier** is often credited with inventing modern air conditioning in 1902, but his work focused on controlling temperature and humidity for industrial applications.
+- **Widespread Adoption**: Air conditioning became a household staple in the mid-20th century, driven by advancements in technology and the need for climate control in warmer regions.
+
+Your statement reflects a sense of pride or creativity—perhaps you're exploring the history of innovation, or maybe you're imagining how future technologies could redefine our relationship with climate control. Would you like to dive deeper into the history, the science behind it, or its impact on society? 😊
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/kenya_39.wav
+Latency:5.846207165988744
+Transcribe time:1.5867807820031885
+Answer time:4.259158343003946
+Transcribed queastion:What does GDP stand for?
+LLM Response: **GDP** stands for **Gross Domestic Product**.
+
+It is a key economic indicator that measures the total monetary value of all finished goods and services produced within a country's borders over a specific period of time (usually a quarter or a year). It is widely used to gauge the economic health and growth of a nation.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/nga_00.wav
+Latency:8.193090821994701
+Transcribe time:1.5986093889951007
+Answer time:6.594252595998114
+Transcribed queastion:When was quantum field theory developed?
+LLM Response: Quantum Field Theory (QFT) is not a single event with one specific date, but rather a theoretical framework that evolved over several decades, primarily in the **1920s and 1930s**. Its development can be broken down into three key phases:
+
+### 1. The Foundational Era (1920s)
+The roots of QFT were laid in the early 1920s when physicists attempted to reconcile quantum mechanics with special relativity and electromagnetism.
+*   **1926–1927**: Wolfgang Pauli and Werner Heisenberg developed the **Dirac equation** (1928), which successfully described the electron as a relativistic quantum particle. This was a crucial step because it predicted antimatter and required a field-based description rather than a simple particle model.
+*   **1927**: Paul Dirac published his seminal paper on the quantization of the electromagnetic field, treating the electromagnetic field itself as a quantum entity. This marked the birth of the concept of a "quantized field."
+
+### 2. The Formalization Era (Late 1930s)
+The theory matured significantly in the late 193
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/nga_01.wav
+Latency:6.965547285988578
+Transcribe time:1.4634770270058652
+Answer time:5.501780017002602
+Transcribed queastion:Who was the first Nobel Prize winner for literature?
+LLM Response: The first Nobel Prize in Literature was awarded to **Sven Hedin** in 1901.
+
+However, there is a significant historical nuance to this fact: **Sven Hedin was not a writer.** He was a renowned Swedish explorer, geographer, and botanist. The Nobel Committee awarded him the prize in recognition of his "widespread and valuable contributions to the advancement of geographical knowledge," rather than for literary merit.
+
+The first person to receive the prize specifically for their literary work was **Karl Gjellerup**, a Danish playwright and novelist, who won in **1917**.
+
+So, while Sven Hedin holds the official title of the first laureate, Karl Gjellerup is the first recognized writer to win the award.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/nzl_28.wav
+Latency:5.864159100005054
+Transcribe time:1.5198888080049073
+Answer time:4.343982294987654
+Transcribed queastion:When was the first Spanish Grand Prix?
+LLM Response: The first Spanish Grand Prix was held on **June 26, 1951**.
+
+The race took place at the **Jarama** circuit near Madrid. It was a Formula One event won by **Juan Manuel Fangio** driving for Ferrari. This marked the beginning of the Spanish Grand Prix as a regular part of the F1 calendar, which has since become one of the most prestigious and frequently held races in the series.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/nzl_31.wav
+Latency:7.980843386001652
+Transcribe time:1.6016751839924837
+Answer time:6.378868885993143
+Transcribed queastion:What language do Chechen speak?
+LLM Response: The Chechens speak **Chechen**, also known as **Nakh**.
+
+It is a language belonging to the **Nakh** branch of the **Northeast Caucasian** (or North Caucasian) language family. Chechen is the official language of the Chechen Republic within the Russian Federation and is spoken by the majority of the Chechen people.
+
+Key characteristics of the Chechen language include:
+*   **Status**: It is one of the most widely spoken languages in the Caucasus region.
+*   **Script**: Historically written in Cyrillic, it has also been written in Arabic script (used in the 19th and early 20th centuries) and Latin script (used briefly in the 1920s). Today, the Cyrillic alphabet is the standard.
+*   **Linguistic Features**: Like other Northeast Caucasian languages, it is known for its complex phonological system, including a large number of consonants and distinct tonal or pitch-accent features in certain contexts.
+
+While Russian is widely spoken as a second language due to historical and political factors, Chechen remains the primary native tongue for the ethnic Chechen population.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/phl_10.wav
+Latency:6.091551516001346
+Transcribe time:1.487939450002159
+Answer time:4.603345868992619
+Transcribed queastion:When was the first Assassin's Creed released?
+LLM Response: The first game in the *Assassin's Creed* series, **Assassin's Creed**, was released on **November 16, 2007**.
+
+It was developed by Ubisoft Montreal and published by Ubisoft for the Xbox 360, PlayStation 3, and PC. The game is set in the 12th century during the First Crusade and follows the story of Altaïr Ibn-La'Ahad, the first Master Assassin.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/phl_12.wav
+Latency:8.693839190003928
+Transcribe time:1.4789387470082147
+Answer time:7.214719823998166
+Transcribed queastion:When was the X-Men Carton television series first aired?
+LLM Response: There is no television series titled **"X-Men Carton."** It appears there may be a confusion in the name or a misunderstanding of the source material.
+
+The **X-Men** is a famous comic book franchise created by Stan Lee and Jack Kirby, which has been adapted into numerous live-action and animated television series over the decades. However, none of them include the word "Carton" in their title.
+
+Here are the most likely possibilities for what you might be looking for:
+
+1.  **The Animated Series (1992–1997)**: Often referred to simply as *The X-Men Animated Series*, this was the first major animated adaptation of the comics. It aired on **Fox Kids** in the United States.
+    *   **First Aired**: **September 19, 1992**.
+    *   *Note*: This series is sometimes colloquially remembered by fans, but "Carton" is not part of the official title.
+
+2.  **The 1992 Live-Action Series**: There was a live-action series produced by Fox Television Stations that aired on **Fox Kids** from 1992 to 1997.
+    *   **
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/usa_02.wav
+Latency:7.63591357000405
+Transcribe time:1.6319549920008285
+Answer time:6.003710845005116
+Transcribed queastion:Who invented Hangul?
+LLM Response: **Hangul** was invented by **King Sejong the Great** (also known as King Yeongjo's father, though historically referred to as King Sejong of Joseon) of the Joseon Dynasty in Korea.
+
+He created this writing system in **1443** under the supervision of a team of scholars, including **Yeong Sil** (a royal secretary) and **Yi Ha** (a royal secretary). The system was officially promulgated in **1446** and published in a book titled *Hunmin Jeongeum* (The Corrected Sounds), which was designed to teach the common people how to read and write.
+
+King Sejong's primary motivation was to create a phonetic alphabet that was easy for the Korean people to learn, replacing the complex and difficult-to-master Chinese characters (Hanja) that were previously used for the Korean language. Hangul is unique in the world for being a purely phonetic alphabet designed specifically for the Korean language, and it remains the official script of South and North Korea today.
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/usa_09.wav
+Latency:8.266711366988602
+Transcribe time:1.3374981119995937
+Answer time:6.9289573569985805
+Transcribed queastion:What is the largest parrot in New Zealand?
+LLM Response: The largest parrot species found in New Zealand is the **Kākā** (*Nestor meridionalis*).
+
+Native to New Zealand, the Kākā is a large, black-and-yellow parrot that can grow to be about 40–45 cm (16–18 inches) in length and weigh between 300 and 400 grams. It is known for its distinctive yellow crest, which it raises when it is excited or agitated.
+
+While the **Kākāriki** (New Zealand Parakeet) is also a native species and is quite large, it is generally smaller than the Kākā. The Kākāriki typically weighs around 150–200 grams and has a more vibrant green and yellow plumage.
+
+It is worth noting that the **Kea** (*Nestor notabilis*) is another large parrot native to New Zealand, often cited as the largest *living* parrot species in the world. However, the Kea is a member of the same genus as the Kākā and is slightly smaller than the Kākā, with an average weight of about 1.5 kg (3.3 lbs) compared to
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/zaf_18.wav
+Latency:7.771749207997345
+Transcribe time:1.682841064000968
+Answer time:6.088528908992885
+Transcribed queastion:What was the first film directed by Andrei Tchaikovsky?
+LLM Response: The first film directed by **Andrei Tchaikovsky** (1904–1984), the renowned Soviet cinematographer and director, was **_The White Guard_** (Белая гвардия).
+
+Released in **1940**, this epic war drama is based on the novel of the same name by Mikhail Sholokhov. Tchaikovsky not only directed the film but also served as its cinematographer, a role he had previously held on the film's predecessor, *The Don* (1935). The film is celebrated for its sweeping cinematography and is considered one of the masterpieces of Soviet cinema.
+
+**Answer:** The first film directed by Andrei Tchaikovsky was **_The White Guard_** (1940).
+
+WAV file: /home/logan/projects/murmur/benchmarks/control_audio_files/zaf_19.wav
+Latency:7.6031803249934455
+Transcribe time:1.3428775109932758
+Answer time:6.260064710004372
+Transcribed queastion:Who was the last Han Dynasty Emperor?
+LLM Response: The last emperor of the Han Dynasty was **Liu Xiu**, who reigned under the reign title **Emperor Guangwu** (Guangwu Emperor).
+
+He ascended to the throne in **25 AD** after defeating the warlord Dong Zhuo and the usurper Liu Yan, effectively restoring the Han Dynasty following the chaos of the late Eastern Han period. His reign marked the beginning of the **Eastern Han Dynasty**. Emperor Guangwu ruled until his death in **57 AD**, after which his son, Liu He, succeeded him as Emperor Zhang.
+
+The Han Dynasty officially ended in **220 AD** when the warlord Cao Pi forced Emperor Xian of Han to abdicate the throne, establishing the Wei Dynasty. However, in terms of the last *ruling* emperor before the dynasty's formal collapse, it was Emperor Guangwu, while the last *figurehead* emperor was Emperor Xian. Given the context of "last emperor" usually referring to the final sovereign who actively ruled, **Emperor Guangwu** is the primary answer, though historically, the dynasty's end is marked by the abdication of **Emperor Xian**.
+
+**Conclusion:**
+The last emperor to actively rule the Han Dynasty was **Emperor
+

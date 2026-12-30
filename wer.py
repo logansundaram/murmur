@@ -1,0 +1,1 @@
+#file for me to put the wer checking function. is not a priortiy

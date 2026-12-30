@@ -41,6 +41,12 @@ From the repo root:
 
 Press Enter to start recording, Enter again to stop, and Ctrl+C to quit. Recordings are saved to `audio_files/` and transcripts to `transcriptions/`; git ignores both.
 
+## Benchmark audio
+
+`benchmarks/control_audio_files/` holds 22 spoken questions, two from each of 11 regional English accents, with reference transcripts in `transcripts.csv`.
+
+Source: [SD-QA](https://github.com/ffaisal93/SD-QA), via the `sd-qa` subset of [VoiceBench](https://huggingface.co/datasets/hlt-lab/voicebench) (Apache 2.0).
+
 ## Roadmap
 
 - [x] Record → transcribe → answer loop
