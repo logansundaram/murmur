@@ -4,6 +4,7 @@ from transcribe import transcribe
 from record import record
 from answer import answer
 from datetime import datetime
+from main import start_servers, kill_servers
 
 txt_folder = Path(__file__).parent / "transcriptions"
 
@@ -25,6 +26,7 @@ def controlled_run(wav_filename):
 # creates the script but does not successfully write to it proerply
 def benchmark():
         # change the name of the file so it's the
+        start_servers()
         now = datetime.now()
         benchmark_file = Path(__file__).parent / "benchmarks" / "benchmark_results" / ("".join(str(now).split(" ")).replace(":", "") + "_benchmark.txt")
         wav_files = sorted((Path(__file__).parent / "benchmarks" / "control_audio_files").glob("*.wav"))
@@ -43,6 +45,7 @@ def benchmark():
                 #tokens/second?
                 #gpu/mem usage?
                 #prefill/decode/transcibe time needs to be distinguished
+        kill_servers()
 
 if __name__ == "__main__":
     benchmark()
